@@ -28,39 +28,50 @@
               <stop offset="100%" stop-color="#ffb300" />
             </radialGradient>
             <radialGradient id="cheek" cx="50%" cy="50%" r="60%">
-              <stop offset="0%" stop-color="#ff9aa2" stop-opacity="0.8" />
+              <stop offset="0%" stop-color="#ff9aa2" stop-opacity="0.75" />
               <stop offset="100%" stop-color="#ff9aa2" stop-opacity="0" />
             </radialGradient>
             <linearGradient id="tearGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9ee7ff" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#3db7ff" stop-opacity="0.1" />
+              <stop offset="0%" stop-color="#c7f2ff" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#3db7ff" stop-opacity="0.15" />
             </linearGradient>
           </defs>
 
           <!-- Face circle -->
           <circle id="faceCircle" cx="150" cy="150" r="120" fill="url(#faceGradient)" />
 
+          <!-- Outer ring (subtle) -->
+          <circle cx="150" cy="150" r="120" fill="none" stroke="#d78b00" stroke-opacity="0.35" stroke-width="6" />
+
           <!-- Cheeks -->
-          <circle id="cheekL" cx="95" cy="185" r="28" fill="url(#cheek)" />
-          <circle id="cheekR" cx="205" cy="185" r="28" fill="url(#cheek)" />
+          <circle id="cheekL" cx="92" cy="186" r="26" fill="url(#cheek)" />
+          <circle id="cheekR" cx="208" cy="186" r="26" fill="url(#cheek)" />
 
           <!-- Eyes (white) -->
-          <circle cx="120" cy="130" r="34" fill="#fff" />
-          <circle cx="200" cy="130" r="34" fill="#fff" />
+          <circle cx="112" cy="132" r="34" fill="#fff" />
+          <circle cx="188" cy="132" r="34" fill="#fff" />
 
-          <!-- Pupils -->
-          <circle id="pupilL" cx="132" cy="142" r="14" fill="#3b2b22" />
-          <circle id="pupilR" cx="188" cy="122" r="14" fill="#3b2b22" />
+          <!-- Eye shadows -->
+          <circle cx="112" cy="132" r="34" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="5" />
+          <circle cx="188" cy="132" r="34" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="5" />
+
+          <!-- Pupils (symmetrical base) -->
+          <circle id="pupilL" cx="112" cy="140" r="14" fill="#3b2b22" />
+          <circle id="pupilR" cx="188" cy="140" r="14" fill="#3b2b22" />
+
+          <!-- Highlights -->
+          <circle id="sparkL" cx="106" cy="134" r="4" fill="#fff" fill-opacity="0.9" />
+          <circle id="sparkR" cx="182" cy="134" r="4" fill="#fff" fill-opacity="0.9" />
 
           <!-- Mouth: we morph this by swapping d attribute -->
           <path
             id="mouthFill"
-            d="M95 198 C 115 235, 185 235, 205 198 C 206 196, 207 194, 208 192 C 190 198, 110 198, 92 192 C 93 194, 94 196, 95 198 Z"
+            d="M98 200 C 116 236, 184 236, 202 200 C 203 198, 204 196, 205 194 C 186 200, 114 200, 95 194 C 96 196, 97 198, 98 200 Z"
             fill="#d54b4b"
           />
           <path
             id="mouthLine"
-            d="M110 212 C 125 230, 175 230, 190 212"
+            d="M112 214 C 126 232, 174 232, 188 214"
             fill="none"
             stroke="#b33a3a"
             stroke-width="6"
@@ -68,16 +79,16 @@
           />
 
           <!-- Tooth -->
-          <rect id="tooth" x="142" y="196" width="16" height="18" rx="4" fill="#fff" />
+          <rect id="tooth" x="143" y="198" width="14" height="16" rx="4" fill="#fff" />
 
           <!-- Tears (hidden by default; JS will fade them in) -->
           <g id="tears" opacity="0">
             <path
-              d="M108 158 C 104 170, 110 180, 118 190 C 126 179, 132 169, 128 158 C 124 147, 112 147, 108 158 Z"
+              d="M100 160 C 96 172, 102 184, 110 194 C 118 184, 125 172, 120 160 C 116 148, 104 148, 100 160 Z"
               fill="url(#tearGrad)"
             />
             <path
-              d="M198 148 C 194 160, 200 170, 208 180 C 216 169, 222 159, 218 148 C 214 137, 202 137, 198 148 Z"
+              d="M180 160 C 176 172, 182 184, 190 194 C 198 184, 205 172, 200 160 C 196 148, 184 148, 180 160 Z"
               fill="url(#tearGrad)"
             />
           </g>

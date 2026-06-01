@@ -12,6 +12,8 @@ const app = document.querySelector('.app');
 const faceSvg = document.getElementById('faceSvg');
 const pupilL = document.getElementById('pupilL');
 const pupilR = document.getElementById('pupilR');
+const sparkL = document.getElementById('sparkL');
+const sparkR = document.getElementById('sparkR');
 const mouthFill = document.getElementById('mouthFill');
 const mouthLine = document.getElementById('mouthLine');
 const tooth = document.getElementById('tooth');
@@ -20,21 +22,23 @@ const cheekL = document.getElementById('cheekL');
 const cheekR = document.getElementById('cheekR');
 
 // Eye geometry (SVG coordinates)
-const eyeL = { x: 120, y: 130, r: 34 };
-const eyeR = { x: 200, y: 130, r: 34 };
-const pupilBaseL = { x: 132, y: 142 };
-const pupilBaseR = { x: 188, y: 122 };
+const eyeL = { x: 112, y: 132, r: 34 };
+const eyeR = { x: 188, y: 132, r: 34 };
+
+// Symmetric pupil bases
+const pupilBaseL = { x: 112, y: 140 };
+const pupilBaseR = { x: 188, y: 140 };
 const pupilMaxOffset = 12; // px in SVG space
 
 // Mouth shapes
 const MOUTH = {
   happyFill:
-    'M95 198 C 115 235, 185 235, 205 198 C 206 196, 207 194, 208 192 C 190 198, 110 198, 92 192 C 93 194, 94 196, 95 198 Z',
-  happyLine: 'M110 212 C 125 230, 175 230, 190 212',
+    'M98 200 C 116 236, 184 236, 202 200 C 203 198, 204 196, 205 194 C 186 200, 114 200, 95 194 C 96 196, 97 198, 98 200 Z',
+  happyLine: 'M112 214 C 126 232, 174 232, 188 214',
 
   sadFill:
-    'M95 222 C 115 190, 185 190, 205 222 C 206 224, 207 226, 208 228 C 190 220, 110 220, 92 228 C 93 226, 94 224, 95 222 Z',
-  sadLine: 'M110 220 C 130 202, 170 202, 190 220',
+    'M98 224 C 116 190, 184 190, 202 224 C 203 226, 204 228, 205 230 C 186 222, 114 222, 95 230 C 96 228, 97 226, 98 224 Z',
+  sadLine: 'M112 222 C 130 204, 170 204, 188 222',
 };
 
 const rejectMessages = [
@@ -187,8 +191,6 @@ function setSadness(t) {
 }
 
 function applySadness(t) {
-  // Mouth morph by interpolating between happy and sad (we do a simple swap + stroke width)
-  // For smoothness, we interpolate stroke width and opacity, but path d swap near mid.
   const swap = t > 0.45;
 
   mouthFill.setAttribute('d', swap ? MOUTH.sadFill : MOUTH.happyFill);
@@ -207,7 +209,6 @@ function applySadness(t) {
   cheekR.setAttribute('opacity', String(clamp(cheekOpacity, 0.15, 1)));
 
   // Global tone: darker + a bit desaturated when sad
-  // We use CSS variables for smoothness.
   app.style.setProperty('--face-dim', String(lerp(0, 0.22, t)));
   app.style.setProperty('--face-sat', String(lerp(1, 0.78, t)));
 }
@@ -238,6 +239,14 @@ function animate() {
   pupilL.setAttribute('cy', newL.y.toFixed(2));
   pupilR.setAttribute('cx', newR.x.toFixed(2));
   pupilR.setAttribute('cy', newR.y.toFixed(2));
+
+  // Keep eye highlights aligned with pupil for nicer look
+  if (sparkL && sparkR) {
+    sparkL.setAttribute('cx', (newL.x - 6).toFixed(2));
+    sparkL.setAttribute('cy', (newL.y - 6).toFixed(2));
+    sparkR.setAttribute('cx', (newR.x - 6).toFixed(2));
+    sparkR.setAttribute('cy', (newR.y - 6).toFixed(2));
+  }
 
   requestAnimationFrame(animate);
 }
@@ -275,7 +284,6 @@ rejectBtn.addEventListener('mouseenter', () => {
 
 // Mobile: on click, it escapes
 rejectBtn.addEventListener('click', (e) => {
-  // Prevent immediate click on mobile from triggering other things.
   e.preventDefault();
   e.stopPropagation();
 
@@ -288,13 +296,10 @@ rejectBtn.addEventListener('click', (e) => {
   moveRejectButton();
 });
 
-// Keep layout sane on resize
 window.addEventListener('resize', () => {
-  // If the reject button is already fixed-positioned, relocate it to stay inside viewport
   if (rejectBtn.style.position === 'fixed') moveRejectButton();
 });
 
-// Initialize the question from dataset if present
 (function init() {
   const q = app?.dataset?.question;
   if (q) {
@@ -303,7 +308,6 @@ window.addEventListener('resize', () => {
     document.title = q;
   }
 
-  // Start in happy state
   setSadness(0);
   requestAnimationFrame(animate);
 })();
