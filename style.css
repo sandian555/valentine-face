@@ -1,0 +1,210 @@
+:root {
+  --bg1: #fff6c7;
+  --bg2: #ffd1df;
+  --ink: #3b2b22;
+  --accept: #2fbf71;
+  --accept2: #1f9d5b;
+  --reject: #e64b3c;
+  --reject2: #c83b2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, var(--bg1), transparent 55%),
+    radial-gradient(circle at 80% 30%, #ffeaa0, transparent 55%),
+    radial-gradient(circle at 50% 90%, var(--bg2), transparent 55%),
+    linear-gradient(135deg, #fff 0%, #ffe3f1 100%);
+  overflow: hidden;
+}
+
+.app {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: clamp(22px, 4.2vw, 46px);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: clamp(16px, 2.6vw, 22px);
+  opacity: 0.9;
+}
+
+.face-wrap {
+  margin-top: 22px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.15));
+}
+
+.face {
+  width: min(72vw, 320px);
+  height: auto;
+  transform-origin: center;
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+.actions {
+  margin-top: 22px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.15);
+  transform: translateZ(0);
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.18);
+}
+
+.btn-accept {
+  background: linear-gradient(180deg, var(--accept), var(--accept2));
+  color: #fff;
+}
+
+.btn-reject {
+  background: linear-gradient(180deg, var(--reject), var(--reject2));
+  color: #fff;
+  position: relative;
+}
+
+/* floating toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  max-width: min(90vw, 520px);
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+}
+
+/* success overlay */
+.success {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.success.hidden {
+  display: none;
+}
+
+.success-card {
+  width: min(560px, 92vw);
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20px;
+  padding: 20px 18px 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.success-card h2 {
+  margin: 8px 0 6px;
+  font-size: clamp(22px, 4vw, 34px);
+}
+
+.success-card p {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.9;
+  animation: floatUp 2.6s ease-in forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(10px) scale(0.9);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-340px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* accessible focus */
+.btn:focus-visible {
+  outline: 4px solid rgba(0, 0, 0, 0.22);
+  outline-offset: 3px;
+}

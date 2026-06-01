@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>六一儿童节，你要给我买旺仔牛奶吗</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app" data-question="六一儿童节，你要给我买旺仔牛奶吗">
+      <h1 id="question" class="title">六一儿童节，你要给我买旺仔牛奶吗</h1>
+      <p id="subtitle" class="subtitle">爱你哟~ <span aria-hidden="true">❤️</span></p>
+
+      <!-- Yellow face (gradient) -->
+      <div class="face-wrap" aria-hidden="true">
+        <svg
+          class="face"
+          width="280"
+          height="280"
+          viewBox="0 0 300 300"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="faceGradient" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff6a6" />
+              <stop offset="40%" stop-color="#ffe35a" />
+              <stop offset="100%" stop-color="#ffb300" />
+            </radialGradient>
+            <radialGradient id="cheek" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#ff9aa2" stop-opacity="0.8" />
+              <stop offset="100%" stop-color="#ff9aa2" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Face circle -->
+          <circle cx="150" cy="150" r="120" fill="url(#faceGradient)" />
+
+          <!-- Cheeks -->
+          <circle cx="95" cy="185" r="28" fill="url(#cheek)" />
+          <circle cx="205" cy="185" r="28" fill="url(#cheek)" />
+
+          <!-- Eyes (white) -->
+          <circle cx="120" cy="130" r="34" fill="#fff" />
+          <circle cx="200" cy="130" r="34" fill="#fff" />
+
+          <!-- Pupils -->
+          <circle cx="132" cy="142" r="14" fill="#3b2b22" />
+          <circle cx="188" cy="122" r="14" fill="#3b2b22" />
+
+          <!-- Mouth -->
+          <path
+            d="M95 198 C 115 235, 185 235, 205 198 C 206 196, 207 194, 208 192 C 190 198, 110 198, 92 192 C 93 194, 94 196, 95 198 Z"
+            fill="#d54b4b"
+          />
+          <path
+            d="M110 212 C 125 230, 175 230, 190 212"
+            fill="none"
+            stroke="#b33a3a"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+
+          <!-- Tooth -->
+          <rect x="142" y="196" width="16" height="18" rx="4" fill="#fff" />
+        </svg>
+      </div>
+
+      <section class="actions" aria-label="选择">
+        <button id="acceptBtn" class="btn btn-accept" type="button">接受</button>
+        <button id="rejectBtn" class="btn btn-reject" type="button">拒绝</button>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- success overlay -->
+      <div id="success" class="success hidden" role="dialog" aria-modal="true" aria-label="成功">
+        <div class="success-card">
+          <h2>耶！六一快乐！</h2>
+          <p>那就说定啦：旺仔牛奶安排上～</p>
+          <div class="hearts" aria-hidden="true"></div>
+          <button id="closeSuccess" class="btn btn-accept" type="button">再看一遍</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
