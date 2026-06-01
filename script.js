@@ -31,9 +31,14 @@ const pupilBaseR = { x: 188, y: 140 };
 const pupilMaxOffset = 12; // px in SVG space
 
 // How much to keep eyes "focused" (0..1):
-//  - 0: each eye looks independently at the pointer (can look cross-eyed)
-//  - 1: both eyes share the same gaze direction (more natural emoji-like)
-const GAZE_COHESION = 0.75;
+//  - 0: each eye looks independently at the pointer (more lively)
+//  - 1: both eyes share the same gaze direction (more emoji-like)
+// User preference: more follow => lower cohesion
+const GAZE_COHESION = 0.45;
+
+// Pupil size (A): sadder => bigger
+const PUPIL_BASE_R = 14;
+const PUPIL_MAX_EXTRA = 6;
 
 // Mouth shapes
 const MOUTH = {
@@ -259,6 +264,11 @@ function animate() {
   pupilL.setAttribute('cy', newL.y.toFixed(2));
   pupilR.setAttribute('cx', newR.x.toFixed(2));
   pupilR.setAttribute('cy', newR.y.toFixed(2));
+
+  // Pupil size: sadder => bigger (A)
+  const rNow = PUPIL_BASE_R + PUPIL_MAX_EXTRA * sadness;
+  pupilL.setAttribute('r', rNow.toFixed(2));
+  pupilR.setAttribute('r', rNow.toFixed(2));
 
   // Keep eye highlights aligned with pupil for nicer look
   if (sparkL && sparkR) {
