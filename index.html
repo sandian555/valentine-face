@@ -14,6 +14,7 @@
       <!-- Yellow face (gradient) -->
       <div class="face-wrap" aria-hidden="true">
         <svg
+          id="faceSvg"
           class="face"
           width="280"
           height="280"
@@ -30,29 +31,35 @@
               <stop offset="0%" stop-color="#ff9aa2" stop-opacity="0.8" />
               <stop offset="100%" stop-color="#ff9aa2" stop-opacity="0" />
             </radialGradient>
+            <linearGradient id="tearGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9ee7ff" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#3db7ff" stop-opacity="0.1" />
+            </linearGradient>
           </defs>
 
           <!-- Face circle -->
-          <circle cx="150" cy="150" r="120" fill="url(#faceGradient)" />
+          <circle id="faceCircle" cx="150" cy="150" r="120" fill="url(#faceGradient)" />
 
           <!-- Cheeks -->
-          <circle cx="95" cy="185" r="28" fill="url(#cheek)" />
-          <circle cx="205" cy="185" r="28" fill="url(#cheek)" />
+          <circle id="cheekL" cx="95" cy="185" r="28" fill="url(#cheek)" />
+          <circle id="cheekR" cx="205" cy="185" r="28" fill="url(#cheek)" />
 
           <!-- Eyes (white) -->
           <circle cx="120" cy="130" r="34" fill="#fff" />
           <circle cx="200" cy="130" r="34" fill="#fff" />
 
           <!-- Pupils -->
-          <circle cx="132" cy="142" r="14" fill="#3b2b22" />
-          <circle cx="188" cy="122" r="14" fill="#3b2b22" />
+          <circle id="pupilL" cx="132" cy="142" r="14" fill="#3b2b22" />
+          <circle id="pupilR" cx="188" cy="122" r="14" fill="#3b2b22" />
 
-          <!-- Mouth -->
+          <!-- Mouth: we morph this by swapping d attribute -->
           <path
+            id="mouthFill"
             d="M95 198 C 115 235, 185 235, 205 198 C 206 196, 207 194, 208 192 C 190 198, 110 198, 92 192 C 93 194, 94 196, 95 198 Z"
             fill="#d54b4b"
           />
           <path
+            id="mouthLine"
             d="M110 212 C 125 230, 175 230, 190 212"
             fill="none"
             stroke="#b33a3a"
@@ -61,7 +68,19 @@
           />
 
           <!-- Tooth -->
-          <rect x="142" y="196" width="16" height="18" rx="4" fill="#fff" />
+          <rect id="tooth" x="142" y="196" width="16" height="18" rx="4" fill="#fff" />
+
+          <!-- Tears (hidden by default; JS will fade them in) -->
+          <g id="tears" opacity="0">
+            <path
+              d="M108 158 C 104 170, 110 180, 118 190 C 126 179, 132 169, 128 158 C 124 147, 112 147, 108 158 Z"
+              fill="url(#tearGrad)"
+            />
+            <path
+              d="M198 148 C 194 160, 200 170, 208 180 C 216 169, 222 159, 218 148 C 214 137, 202 137, 198 148 Z"
+              fill="url(#tearGrad)"
+            />
+          </g>
         </svg>
       </div>
 

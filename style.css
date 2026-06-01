@@ -34,6 +34,10 @@ body {
   display: grid;
   place-items: center;
   padding: 28px 16px;
+
+  /* expressive face controls (set by JS) */
+  --face-dim: 0; /* 0..0.22 */
+  --face-sat: 1; /* 1..0.78 */
 }
 
 .title {
@@ -64,6 +68,10 @@ body {
   height: auto;
   transform-origin: center;
   animation: bob 2.6s ease-in-out infinite;
+
+  /* dim + desaturate when sad */
+  filter: brightness(calc(1 - var(--face-dim))) saturate(var(--face-sat));
+  transition: filter 120ms linear;
 }
 
 @keyframes bob {
@@ -157,7 +165,7 @@ body {
 
 .success-card {
   width: min(560px, 92vw);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255,  255, 0.94);
   border-radius: 20px;
   padding: 20px 18px 16px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
