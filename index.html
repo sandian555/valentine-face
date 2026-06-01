@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>六一儿童节，你要给我买旺仔牛奶吗</title>
+    <title>六一儿童节快乐</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="app" data-question="六一儿童节，你要给我买旺仔牛奶吗">
+    <main class="app" data-question="六一儿童节快乐，，，">
       <h1 id="question" class="title">六一儿童节，你要给我买旺仔牛奶吗</h1>
       <p id="subtitle" class="subtitle">爱你哟~ <span aria-hidden="true">❤️</span></p>
 
@@ -31,10 +31,6 @@
               <stop offset="0%" stop-color="#ff9aa2" stop-opacity="0.75" />
               <stop offset="100%" stop-color="#ff9aa2" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="tearGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#c7f2ff" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#3db7ff" stop-opacity="0.15" />
-            </linearGradient>
           </defs>
 
           <!-- Face circle -->
@@ -47,51 +43,49 @@
           <circle id="cheekL" cx="92" cy="186" r="26" fill="url(#cheek)" />
           <circle id="cheekR" cx="208" cy="186" r="26" fill="url(#cheek)" />
 
+          <!-- Eyebrows -->
+          <path id="browL" d="M84 94 C 96 86, 120 86, 132 94" fill="none" stroke="#5a3e2b" stroke-width="5" stroke-linecap="round" />
+          <path id="browR" d="M168 94 C 180 86, 204 86, 216 94" fill="none" stroke="#5a3e2b" stroke-width="5" stroke-linecap="round" />
+
           <!-- Eyes (white) -->
           <circle cx="112" cy="132" r="34" fill="#fff" />
           <circle cx="188" cy="132" r="34" fill="#fff" />
 
-          <!-- Eye shadows -->
-          <circle cx="112" cy="132" r="34" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="5" />
-          <circle cx="188" cy="132" r="34" fill="none" stroke="#000" stroke-opacity="0.06" stroke-width="5" />
+          <!-- Eye shadows (inner) -->
+          <circle cx="112" cy="132" r="34" fill="none" stroke="#d4c5a0" stroke-opacity="0.3" stroke-width="3" />
+          <circle cx="188" cy="132" r="34" fill="none" stroke="#d4c5a0" stroke-opacity="0.3" stroke-width="3" />
 
           <!-- Pupils (symmetrical base) -->
           <circle id="pupilL" cx="112" cy="140" r="14" fill="#3b2b22" />
           <circle id="pupilR" cx="188" cy="140" r="14" fill="#3b2b22" />
 
-          <!-- Highlights -->
-          <circle id="sparkL" cx="106" cy="134" r="4" fill="#fff" fill-opacity="0.9" />
-          <circle id="sparkR" cx="182" cy="134" r="4" fill="#fff" fill-opacity="0.9" />
+          <!-- Pupil inner shine -->
+          <circle id="pupilShineL" cx="108" cy="136" r="3.5" fill="#5a4a3a" />
+          <circle id="pupilShineR" cx="184" cy="136" r="3.5" fill="#5a4a3a" />
 
-          <!-- Mouth: we morph this by swapping d attribute -->
-          <path
-            id="mouthFill"
-            d="M98 200 C 116 236, 184 236, 202 200 C 203 198, 204 196, 205 194 C 186 200, 114 200, 95 194 C 96 196, 97 198, 98 200 Z"
-            fill="#d54b4b"
-          />
-          <path
-            id="mouthLine"
-            d="M112 214 C 126 232, 174 232, 188 214"
-            fill="none"
-            stroke="#b33a3a"
-            stroke-width="6"
-            stroke-linecap="round"
-          />
+          <!-- Highlights (main) -->
+          <circle id="sparkL" cx="106" cy="134" r="5" fill="#fff" fill-opacity="0.95" />
+          <circle id="sparkR" cx="182" cy="134" r="5" fill="#fff" fill-opacity="0.95" />
 
-          <!-- Tooth -->
-          <rect id="tooth" x="143" y="198" width="14" height="16" rx="4" fill="#fff" />
+          <!-- Highlights (small) -->
+          <circle id="sparkL2" cx="119" cy="124" r="2.5" fill="#fff" fill-opacity="0.7" />
+          <circle id="sparkR2" cx="195" cy="124" r="2.5" fill="#fff" fill-opacity="0.7" />
 
-          <!-- Tears (hidden by default; JS will fade them in) -->
-          <g id="tears" opacity="0">
-            <path
-              d="M100 160 C 96 172, 102 184, 110 194 C 118 184, 125 172, 120 160 C 116 148, 104 148, 100 160 Z"
-              fill="url(#tearGrad)"
-            />
-            <path
-              d="M180 160 C 176 172, 182 184, 190 194 C 198 184, 205 172, 200 160 C 196 148, 184 148, 180 160 Z"
-              fill="url(#tearGrad)"
-            />
+          <!-- Mouth group — cute rounded style -->
+          <g id="mouthGroup">
+            <!-- Mouth cavity (morphs from oval to rounded trapezoid when sad) -->
+            <path id="mouthCavity" d="M98 218 C 98 190, 202 190, 202 218 C 202 246, 98 246, 98 218 Z" fill="#5e1a1a" />
+
+            <!-- Lip fill (soft pink glow) -->
+            <ellipse id="lipFill" cx="150" cy="214" rx="58" ry="32" fill="#faa0a0" opacity="0.25" />
+
+            <!-- One cute big tooth -->
+            <rect id="tooth" x="137" y="192" width="26" height="20" rx="6" fill="#fff" />
+
+            <!-- Tongue (hidden, peeks out when sad) -->
+            <ellipse id="tongue" cx="150" cy="238" rx="14" ry="9" fill="#ff8a9e" opacity="0" />
           </g>
+
         </svg>
       </div>
 
