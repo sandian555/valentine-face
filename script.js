@@ -30,6 +30,11 @@ const pupilBaseL = { x: 112, y: 140 };
 const pupilBaseR = { x: 188, y: 140 };
 const pupilMaxOffset = 12; // px in SVG space
 
+// How much to keep eyes "focused" (0..1):
+//  - 0: each eye looks independently at the pointer (can look cross-eyed)
+//  - 1: both eyes share the same gaze direction (more natural emoji-like)
+const GAZE_COHESION = 0.75;
+
 // Mouth shapes
 const MOUTH = {
   happyFill:
@@ -70,6 +75,11 @@ function lerp(a, b, t) {
 
 function rand(min, max) {
   return Math.random() * (max - min) + min;
+}
+
+function normalize(dx, dy) {
+  const len = Math.hypot(dx, dy) || 1;
+  return { x: dx / len, y: dy / len };
 }
 
 function getAvoidRect() {
@@ -168,18 +178,9 @@ function getSvgPointFromClient(clientX, clientY) {
   return { x, y };
 }
 
-function setPupilTowards(eye, pupilBase, target, t) {
-  // Vector from eye center to target in SVG space
-  const dx = target.x - eye.x;
-  const dy = target.y - eye.y;
-
-  const len = Math.hypot(dx, dy) || 1;
-  const ux = dx / len;
-  const uy = dy / len;
-
+function setPupilByUnitVector(pupilBase, ux, uy, t) {
   // Offset magnitude shrinks slightly when very sad (like looking down)
   const mag = pupilMaxOffset * (1 - 0.25 * t);
-
   return {
     x: pupilBase.x + ux * mag,
     y: pupilBase.y + uy * mag,
@@ -230,10 +231,29 @@ function animate() {
   sadness = lerp(sadness, sadnessTarget, 0.12);
   applySadness(sadness);
 
-  // Pupils follow pointer (in SVG space)
+  // Pupils follow pointer (in SVG space) with a more natural "cohesive" gaze.
   const p = getSvgPointFromClient(pointer.x, pointer.y);
-  const newL = setPupilTowards(eyeL, pupilBaseL, p, sadness);
-  const newR = setPupilTowards(eyeR, pupilBaseR, p, sadness);
+
+  // Independent gaze per eye
+  const vL = normalize(p.x - eyeL.x, p.y - eyeL.y);
+  const vR = normalize(p.x - eyeR.x, p.y - eyeR.y);
+
+  // Shared gaze direction based on face center
+  const faceCenter = { x: 150, y: 150 };
+  const vC = normalize(p.x - faceCenter.x, p.y - faceCenter.y);
+
+  // Blend: mostly shared direction, slightly eye-specific
+  const uxL = lerp(vL.x, vC.x, GAZE_COHESION);
+  const uyL = lerp(vL.y, vC.y, GAZE_COHESION);
+  const uxR = lerp(vR.x, vC.x, GAZE_COHESION);
+  const uyR = lerp(vR.y, vC.y, GAZE_COHESION);
+
+  // Normalize blended vectors to keep consistent movement
+  const nL = normalize(uxL, uyL);
+  const nR = normalize(uxR, uyR);
+
+  const newL = setPupilByUnitVector(pupilBaseL, nL.x, nL.y, sadness);
+  const newR = setPupilByUnitVector(pupilBaseR, nR.x, nR.y, sadness);
 
   pupilL.setAttribute('cx', newL.x.toFixed(2));
   pupilL.setAttribute('cy', newL.y.toFixed(2));
